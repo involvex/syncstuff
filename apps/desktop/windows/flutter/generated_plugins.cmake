@@ -5,9 +5,9 @@
 list(APPEND FLUTTER_PLUGIN_LIST
   flutter_webrtc
   screen_retriever_windows
-  share_plus
   system_tray
   url_launcher_windows
+  share_plus
   window_manager
 )
 
