@@ -11089,17 +11089,15 @@ var require_VirtualizeUtils = __commonJS({
           last++;
         }
       }
-      if (
-        !(
-          last >= first &&
-          first >= 0 &&
-          last < itemCount &&
-          first >= overscanFirst &&
-          last <= overscanLast &&
-          first <= visible.first &&
-          last >= visible.last
-        )
-      ) {
+      if (!(
+        last >= first &&
+        first >= 0 &&
+        last < itemCount &&
+        first >= overscanFirst &&
+        last <= overscanLast &&
+        first <= visible.first &&
+        last >= visible.last
+      )) {
         throw new Error(
           "Bad window calculation " +
             JSON.stringify({
@@ -11909,12 +11907,9 @@ var require_VirtualizedList = __commonJS({
           return frame;
         };
         this._getNonViewportRenderRegions = props => {
-          if (
-            !(
-              this._lastFocusedCellKey &&
-              this._cellRefs[this._lastFocusedCellKey]
-            )
-          ) {
+          if (!(
+            this._lastFocusedCellKey && this._cellRefs[this._lastFocusedCellKey]
+          )) {
             return [];
           }
           var lastFocusedCellRenderer =
@@ -26749,13 +26744,10 @@ var require_Touchable = __commonJS({
               }
             }
             e.stopPropagation();
-            if (
-              !(
-                key === "Enter" &&
-                _AccessibilityUtil.default.propsToAriaRole(this.props) ===
-                  "link"
-              )
-            ) {
+            if (!(
+              key === "Enter" &&
+              _AccessibilityUtil.default.propsToAriaRole(this.props) === "link"
+            )) {
               e.preventDefault();
             }
           }
@@ -32071,7 +32063,7 @@ function getTabbableCandidates(container) {
             : NodeFilter.FILTER_SKIP;
       }, "acceptNode"),
     });
-  for (; walker.nextNode(); ) nodes.push(walker.currentNode);
+  for (; walker.nextNode();) nodes.push(walker.currentNode);
   return nodes;
 }
 __name(getTabbableCandidates, "getTabbableCandidates");
@@ -32087,7 +32079,7 @@ function findVisible(elements, container) {
 __name(findVisible, "findVisible");
 function isHidden(node, { upTo }) {
   if (getComputedStyle(node).visibility === "hidden") return true;
-  for (; node; ) {
+  for (; node;) {
     if (upTo !== void 0 && node === upTo) return false;
     if (getComputedStyle(node).display === "none") return true;
     node = node.parentElement;
@@ -38292,7 +38284,7 @@ function deepEqual(a, b) {
     if (Array.isArray(a)) {
       length = a.length;
       if (length !== b.length) return false;
-      for (i = length; i-- !== 0; ) {
+      for (i = length; i-- !== 0;) {
         if (!deepEqual(a[i], b[i])) {
           return false;
         }
@@ -38304,12 +38296,12 @@ function deepEqual(a, b) {
     if (length !== Object.keys(b).length) {
       return false;
     }
-    for (i = length; i-- !== 0; ) {
+    for (i = length; i-- !== 0;) {
       if (!{}.hasOwnProperty.call(b, keys[i])) {
         return false;
       }
     }
-    for (i = length; i-- !== 0; ) {
+    for (i = length; i-- !== 0;) {
       const key = keys[i];
       if (key === "_owner" && a.$$typeof) {
         continue;
@@ -39709,9 +39701,9 @@ function warn() {
     messages[_key] = arguments[_key];
   }
   const message = "Floating UI: " + messages.join(" ");
-  if (
-    !((_devMessageSet = devMessageSet) != null && _devMessageSet.has(message))
-  ) {
+  if (!(
+    (_devMessageSet = devMessageSet) != null && _devMessageSet.has(message)
+  )) {
     var _devMessageSet2;
     (_devMessageSet2 = devMessageSet) == null || _devMessageSet2.add(message);
     console.warn(message);
@@ -39728,9 +39720,9 @@ function error() {
     messages[_key2] = arguments[_key2];
   }
   const message = "Floating UI: " + messages.join(" ");
-  if (
-    !((_devMessageSet3 = devMessageSet) != null && _devMessageSet3.has(message))
-  ) {
+  if (!(
+    (_devMessageSet3 = devMessageSet) != null && _devMessageSet3.has(message)
+  )) {
     var _devMessageSet4;
     (_devMessageSet4 = devMessageSet) == null || _devMessageSet4.add(message);
     console.error(message);
